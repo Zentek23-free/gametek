@@ -1,0 +1,52 @@
+/* Charte steampunk / néon et ergonomie mobile.
+   Chargé après style.css : ne change ni la logique ni les positions de base. */
+
+:root {
+  --brass-dark: #2a1b12;
+  --brass-accent: #d49a43;
+  --brass-bright: #f3be6d;
+  --amber-glow: #ff8c00;
+  --neon-cyan: #00f0ff;
+  --neon-purple: #bd00ff;
+  --bg-translucent: rgba(26, 17, 12, 0.88);
+  --ui-border: 2px solid #5a3c22;
+}
+
+/* ---- Charte : panneaux, boutons, jauges ---- */
+#buildPanel {
+  background: var(--bg-translucent);
+  border: 2px solid var(--brass-accent);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(243, 190, 109, 0.12);
+}
+#buildPanel .buildItem {
+  background: linear-gradient(165deg, rgba(212, 154, 67, 0.2), rgba(42, 27, 18, 0.88));
+  border: 1.5px solid #5a3c22;
+  color: var(--brass-bright);
+}
+#buildPanel .buildItem:hover,
+#buildPanel .buildItem:active {
+  border-color: var(--brass-bright);
+  box-shadow: 0 0 8px rgba(212, 154, 67, 0.5);
+}
+.bar { border-color: var(--brass-accent); background: rgba(26, 17, 12, 0.6); }
+.bar.st i { background: var(--amber-glow); }
+#bag, #buildBtn { border: 2px solid var(--brass-accent); }
+.btn {
+  background: radial-gradient(circle, #402819, #23150d);
+  border: 2px solid var(--brass-accent);
+  color: var(--brass-bright);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+.btn.on { background: var(--amber-glow); color: var(--brass-dark); }
+#toast { background: var(--bg-translucent); border: 1px solid var(--brass-accent); }
+.hslot { background: rgba(42, 27, 18, 0.9); border: 1px solid #5a3c22; }
+.hslot.sel { border-bottom-color: var(--amber-glow); }
+
+/* ---- Ergonomie mobile ---- */
+/* Cibles tactiles : minimum 44 px */
+#hud button, #buildPanel button, #hotbar button, .btn, .vbtn {
+  min-width: 44px;
+  min-height: 44px;
+}
+/* Texte d'aide sous la rangée du haut : ne plus chevaucher la pastille du biome */
+#hint { top: calc(env(safe-area-inset-top, 0px) + 64px); }

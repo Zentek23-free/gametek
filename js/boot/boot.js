@@ -1,0 +1,1 @@
+window.rbBoot=(t,p)=>{const a=document.getElementById('rbBootTxt'),b=document.getElementById('rbBootBar');if(a)a.textContent=t;if(b)b.style.width=p+'%';};window.rbBootDone=()=>{const e=document.getElementById('rbBoot');if(!e)return;e.style.opacity=0;e.style.pointerEvents='none';setTimeout(()=>e.remove(),500);};setTimeout(()=>window.rbBootDone(),20000);
