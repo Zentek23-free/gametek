@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rave Builder – Steampunk Underground &amp; Traveller Punk (v10)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23171b25'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23ff3d9a'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%2329c5f6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme-steampunk.css">
+</head>
+<body>
+<div id="rbBoot" style="position:fixed;inset:0;z-index:9999;background:#07101b;color:#ffd93b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:800 18px system-ui;transition:opacity .4s"><div id="rbBootTxt">Chargement du monde…</div><div style="width:min(260px,70vw);height:8px;border-radius:6px;background:#ffffff22;overflow:hidden"><div id="rbBootBar" style="height:100%;width:8%;background:#ffd93b;transition:width .3s"></div></div></div>
+<!--BUILD:ASSETS--><script src="js/boot/boot.js"></script>
+
+<div id="authScreen"><div class="box"><h1>Rave Builder</h1><div style="opacity:.7;font-size:13px">Connecte-toi pour retrouver ta partie</div>
+<div class="tabs"><button type="button" id="tabLogin" class="on">Connexion</button><button type="button" id="tabSignup">Inscription</button></div>
+<form id="authForm" autocomplete="on"><input id="authUser" placeholder="Nom d'utilisateur" maxlength="16" autocomplete="username"><input id="authPass" type="password" placeholder="Mot de passe" autocomplete="current-password"><input id="authPass2" type="password" placeholder="Confirmer le mot de passe" autocomplete="new-password" hidden><button class="go" id="authGo" type="submit">Se connecter</button></form>
+<div id="authErr" role="alert"></div>
+<small>Le compte est enregistré sur cet appareil (navigateur) : il garde ta partie et tes réglages, mais ne se synchronise pas entre appareils et le mot de passe ne peut pas être récupéré.</small></div></div>
+<script src="js/boot/auth.js"></script>
+<!-- 1. Sélection du serveur -->
+<div id="menu">
+  <h1>Rave Builder</h1>
+  <div id="acctBar"><span id="acctName"></span> · <a href="#" id="acctLogout">Se déconnecter</a></div>
+  <p><b>Steampunk Underground &amp; Traveller Punk</b> — Repère le spot, amène le matos en camion, branche la sono au générateur à vapeur et lance la free party.</p>
+  <div id="srvList" role="radiogroup" aria-label="Serveurs">
+    <label class="srv"><input type="radio" name="srv" value="public1" checked><span><b>🌍 Salon public 1</b><small>Joue avec les autres joueurs connectés</small></span></label>
+    <label class="srv"><input type="radio" name="srv" value="public2"><span><b>🌍 Salon public 2</b><small>Second salon si le premier est plein</small></span></label>
+    <label class="srv"><input type="radio" name="srv" value="private"><span><b>🔒 Salle privée</b><small>Crée une salle ou rejoins tes amis avec un code</small></span></label>
+    <div id="srvPrivate" hidden><input id="srvCode" maxlength="4" placeholder="CODE (vide = créer)" autocomplete="off"></div>
+    <label class="srv"><input type="radio" name="srv" value="solo"><span><b>🎧 Solo</b><small>Hors ligne, sans autres joueurs</small></span></label>
+  </div>
+  <div class="row">
+    <button class="fbtn gold" id="menuPlay"><span>▶ Jouer</span></button>
+    <button class="fbtn ghost" id="menuApp" disabled title="Bientôt disponible"><span>📱 Version App</span></button>
+  </div>
+  <p style="opacity:.6;font-size:12px">ZQSD/WASD bouger · E entrer véhicule · B construction · R tourner</p>
+  <p style="opacity:.55;font-size:10px;max-width:680px">This work is based on <a href="https://sketchfab.com/3d-models/low-poly-nature-pack-1000-game-assets-26f3a37829f74e4a964e35aa4a2d1195" target="_blank" rel="noopener">“Low Poly Nature Pack | 1,000+ Game Assets”</a> by <a href="https://sketchfab.com/Mister-Cheese" target="_blank" rel="noopener">Mister Cheese</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+</div>
+
+<!-- 2. Écran Pseudo + Personnalisation -->
+<div id="customScreen">
+  <div class="custLayout">
+    <div class="custPreview" id="custPreviewBox">
+      <small>Glisse pour faire pivoter ton personnage</small>
+    </div>
+    <div class="custControls">
+      <h2>Création du personnage</h2>
+      <div class="cGroup">
+        <div class="cRow">
+          <label for="inpPseudo">Pseudo</label>
+          <input type="text" id="inpPseudo" maxlength="18" placeholder="Ex: TeknoNomad" value="TeknoNomad">
+        </div>
+        <div class="cRow">
+          <span>Sexe</span>
+          <div class="segBtns" id="btnGender">
+            <button type="button" data-val="homme" class="on">Homme</button>
+            <button type="button" data-val="femme">Femme</button>
+            <button type="button" data-val="androgyne">Autres</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cGroup">
+        <div class="cRow"><span>Couleur de peau</span><div class="swatches" id="palSkin"></div></div>
+        <div class="cRow"><span>Couleur des yeux</span><div class="swatches" id="palEyes"></div></div>
+      </div>
+
+      <div class="custFooter">
+        <button class="fbtn ghost" id="custBack"><span>← Retour</span></button>
+        <button class="fbtn gold" id="custStart"><span>🚀 Commencer</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Jeu -->
+<div id="vignette"></div>
+<div id="biomeTag"></div>
+<div id="hint">Stick gauche : bouger · Glisse n’importe où ailleurs : caméra</div>
+<div class="stick" id="sL"><div class="knob"></div></div>
+<div id="hud">
+  <div class="bars">
+    <div class="bar hp"><i id="hpFill"></i><b id="hpTxt"></b></div>
+    <div class="bar st"><i id="stFill"></i><b>⚡ Endurance</b></div>
+  </div>
+  <button id="buildBtn" aria-label="Matériel festival">🧰</button>
+  <button id="bag" aria-label="Sac à dos">🎒<em id="bagCount">0</em></button>
+</div>
+<div id="toast"></div>
+<div id="buildPanel">
+  <div class="buildTop"><span>🧰 Matériel festival</span><button class="action" id="buildGod" type="button" aria-pressed="false" title="Mode créatif : décors, téléportation et pouvoirs">✨ GOD</button><button class="action secondary" id="buildClose">✕</button></div>
+  <div class="buildGrid" id="buildGrid"></div>
+  <div id="buildStatus">Choisis un objet à placer.</div>
+  <div class="buildActions">
+    <button class="action" id="buildCarry">🤲 Porter</button>
+    <button class="action" id="buildPlace">📦 Poser</button>
+    <button class="action" id="buildThrow">↗ Jeter</button>
+    <button class="action" id="buildRotate">↻ Tourner</button>
+    <button class="action" id="buildRotateFine">↻ Fin (15°)</button>
+    <button class="action secondary" id="buildGridBtn">▦ Grille</button>
+    <button class="action secondary" id="buildMagnet">🧲 Aimant</button>
+    <button class="action secondary" id="buildDelete">🗑 Supprimer</button>
+    <button class="action secondary" id="buildDone">✓ Terminer</button>
+  </div>
+  <p id="buildHelp">Choisis un élément (hotbar en bas ou panneau) : il apparaît devant toi. Sélectionne-le puis utilise Porter, Poser ou Jeter. Grille = alignement 0,5 m, Aimant = aimantation des caissons.</p>
+</div>
+<div id="hotbar"></div>
+<div id="pal"></div>
+<button class="vbtn" id="bPaint">🎨</button><button class="vbtn" id="bTow">🔗</button><button class="vbtn" id="bTail" aria-label="Hayon" title="Hayon">⬇</button>
+<button id="netBtn" aria-label="Tchat">💬</button>
+<div id="netBox"><div id="netLog"></div><input id="roomCode" placeholder="CODE 4 LETTRES" maxlength="4" style="grid-column:1/-1;text-transform:uppercase"><button id="roomCreate" style="grid-column:1/-1">Créer une partie</button><button id="roomJoin" style="grid-column:1/-1">Rejoindre avec code</button>
+<input id="netMsg" placeholder="Message" maxlength="80"><button id="netSend">Envoyer</button>
+<button id="netMic">🎤 Parler</button></div>
+<canvas id="miniMap" width="140" height="140" aria-label="Ouvrir la carte, maintenir pour téléporter en GOD MODE" title="Ouvrir la carte · Maintenir pour téléporter en GOD MODE"></canvas>
+<div id="godTools" aria-label="Pouvoirs GOD MODE">
+  <button id="godFly" type="button" aria-pressed="false" title="Vol créatif">🪽 Vol</button>
+  <button id="godSpeed" type="button" aria-pressed="false" title="Vitesse x3">⚡ ×3</button>
+  <button id="godRise" class="godAxis" type="button" aria-label="Monter">⬆</button>
+  <button id="godDescend" class="godAxis" type="button" aria-label="Descendre">⬇</button>
+</div>
+<div id="mapFull"><canvas id="bigMap" width="550" height="630"></canvas><span>Toucher pour fermer · Maintenir 0,7 s pour téléporter (GOD)</span></div>
+<div id="djZone"></div>
+<button id="djBtn">🎧 Brancher aux platines</button>
+<div id="djp"><b id="djTitre"></b><span id="djEtat"></span>
+<label>Musique<input id="djFile" type="file" accept="audio/*" hidden></label>
+<button id="djMic">Micro</button><button id="djReplay"></button>
+<button id="djOff">Débrancher</button><button id="djClose">Fermer</button></div>
+<button class="fbtn drv" id="hb" aria-label="Frein à main">(P)</button>
+<div id="spd" title="Toucher pour couper ou remettre le son"><b id="spdV">0</b> km/h<i><i id="spdB"></i></i></div>
+<button class="fbtn drv" id="gas">▲</button><button class="fbtn drv" id="rev">▼</button>
+<div id="inv">
+  <div class="panel">
+    <header><span class="invTitle">🎒 Inventaire</span><small id="invCap"></small><button id="invClose">✕</button></header>
+    <div class="tabs">
+      <button class="tab on" data-tab="equip">ÉQUIPEMENT</button>
+      <button class="tab" data-tab="bag">SAC À DOS</button>
+    </div>
+    <div class="body" id="invBody">
+      <div id="invLeft">
+        <div id="previewStage">
+          <div class="eqCol" id="eqColL"></div>
+          <div id="invPreview" title="Aperçu du personnage (glisser pour tourner)"></div>
+          <div class="eqCol" id="eqColR"></div>
+        </div>
+      </div>
+      <div id="invRight">
+        <div id="catRail"></div>
+        <div id="bagCol">
+          <div class="searchRow">
+            <input id="invSearch" placeholder="🔍 Rechercher…">
+            <select id="invSort">
+              <option value="none">⇅ Non trié</option>
+              <option value="name">Nom A→Z</option>
+              <option value="qty">Quantité ↓</option>
+            </select>
+          </div>
+          <div id="grid"></div>
+          <div id="detail">
+            <div id="dIcon"></div>
+            <div id="dInfo"><h3 id="dName"></h3><p id="dDesc"></p>
+              <div class="acts"><button id="bUse">Utiliser</button><button id="bEquip">Équiper</button><button id="bDrop" class="sec">Jeter 1</button></div>
+            </div>
+          </div>
+          <div class="bagFoot"><span id="bagFootTxt"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="btn" id="bDig" style="display:none">CREUSER</div>
+<div class="btn" id="bPile" style="display:none">TAS</div>
+<div class="btn" id="bEnter" style="display:none">ENTRER</div>
+<div class="btn" id="bJump">SAUT</div>
+<div class="btn" id="bRun">COURIR</div>
+<div class="btn" id="bDance">DANSE</div>
+<div class="btn" id="bCarry">PORTER</div>
+<div class="btn" id="bPlace">POSER</div>
+<div class="btn" id="bThrow">JETER</div>
+<div id="rot"><span>📱</span>Tourne ton téléphone en mode paysage<br><small style="opacity:.75">Le jeu démarre en format horizontal.</small></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="document.write('<script src=&quot;https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js&quot;><\\/script>')"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js" onerror="document.write('<script src=&quot;https://unpkg.com/peerjs@1.5.4/dist/peerjs.js&quot;><\\/script>')"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" onerror="document.write('<script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/examples/js/loaders/GLTFLoader.js&quot;><\\/script>')"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js" onerror="document.write('<script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/examples/js/utils/SkeletonUtils.js&quot;><\\/script>')"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FBXLoader.js" onerror="document.write('<script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/examples/js/loaders/FBXLoader.js&quot;><\\/script>')"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js" onerror="document.write('<script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/examples/js/loaders/OBJLoader.js&quot;><\\/script>')"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js" onerror="document.write('<script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/examples/js/loaders/STLLoader.js&quot;><\\/script>')"></script>
+<script src="js/three-r128-compat.js"></script>
+<script src="js/vehicles/boxtruck-lib.js"></script>
+<script src="js/vehicles/heavy-bomber-lib.js"></script>
+<script src="js/vehicles/pirate-brigantine-lib.js"></script>
+<script src="js/vehicles/pirate-sloop-lib.js"></script>
+<script src="js/vehicles/pirate-galleon-lib.js"></script>
+<script src="js/vehicles/compact-hatchback-lib.js"></script>
+<script src="js/vehicles/city-taxi-lib.js"></script>
+<script src="js/vehicles/telehandler-lib.js"></script>
+<script src="js/vehicles/pavement-tile-lib.js"></script>
+<script src="js/vehicles/field-stone-wall-lib.js"></script>
+<script src="js/vehicles/dome-tent-lib.js"></script>
+<script src="js/vehicles/charcoal-parrilla-lib.js"></script>
+<script src="js/vehicles/airport-crash-tender-lib.js"></script>
+<script src="js/vehicles/acanthus-clump-lib.js"></script>
+<script src="js/vehicles/heavy-timber-picnic-table-lib.js"></script>
+<script src="js/vehicles/hammock-on-posts-lib.js"></script>
+<script src="js/vehicles/folding-camp-chair-lib.js"></script>
+<script src="js/vehicles/iron-standing-brazier-lib.js"></script>
+<script src="js/vehicles/livery-stable-lib.js"></script>
+<script src="js/vehicles/site-generator-lib.js"></script>
+<script src="js/vehicles/welcome-week-tent-stall-lib.js"></script>
+<script src="js/vehicles/timber-eur-pallet-lib.js"></script>
+<script src="js/vehicles/wetland-boardwalk-lib.js"></script>
+<script src="js/vehicles/swim-raft-lib.js"></script>
+<script src="js/vehicles/pop-top-camper-van-lib.js"></script>
+<script src="js/vehicles/rental-quad-bike-lib.js"></script>
+<script src="js/vehicles/hippie-extra-lib.js"></script>
+<script src="js/vehicles/shambling-ghoul-lib.js"></script>
+
+<script src="assets/rb-farm.js"></script>
+<script src="assets/boat-fbx-data.js"></script>
+
+<script src="js/models-index.js"></script>
+<script src="js/game/01-fatal.js"></script>
+<script src="js/game/02-mtGeos.js"></script>
+<script src="js/game/03-playerRig.js"></script>
+<script src="js/game/04-ensureSoundTruckAudio.js"></script>
+<script src="js/game/05-terrainBlocked.js"></script>
+<script src="js/game/06-gridOn.js"></script>
+<script src="js/game/07-extStarPos.js"></script>
+<script src="js/game/08-rbVehicle.js"></script>
+
+<div id="objBar"></div>
+<script src="js/ui/ui-01.js"></script>
+
+<script src="js/ui/ui-02.js"></script>
+
+<script src="js/ui/ui-03.js"></script>
+</body>
+</html>
