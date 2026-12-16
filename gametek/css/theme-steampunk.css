@@ -1,0 +1,76 @@
+/* Charte steampunk / néon et ergonomie mobile.
+   Chargé après style.css : ne change ni la logique ni les positions de base. */
+
+:root {
+  --brass-dark: #2a1b12;
+  --brass-accent: #d49a43;
+  --brass-bright: #f3be6d;
+  --amber-glow: #ff8c00;
+  --neon-cyan: #00f0ff;
+  --neon-purple: #bd00ff;
+  --bg-translucent: rgba(26, 17, 12, 0.88);
+  --ui-border: 2px solid #5a3c22;
+}
+
+/* ---- Charte : panneaux, boutons, jauges ---- */
+#buildPanel {
+  background: var(--bg-translucent);
+  border: 2px solid var(--brass-accent);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(243, 190, 109, 0.12);
+}
+#buildPanel .buildItem {
+  background: linear-gradient(165deg, rgba(212, 154, 67, 0.2), rgba(42, 27, 18, 0.88));
+  border: 1.5px solid #5a3c22;
+  color: var(--brass-bright);
+}
+#buildPanel .buildItem:hover,
+#buildPanel .buildItem:active {
+  border-color: var(--brass-bright);
+  box-shadow: 0 0 8px rgba(212, 154, 67, 0.5);
+}
+.bar { border-color: var(--brass-accent); background: rgba(26, 17, 12, 0.6); }
+.bar.st i { background: var(--amber-glow); }
+#bag, #buildBtn { border: 2px solid var(--brass-accent); }
+.btn {
+  background: radial-gradient(circle, #402819, #23150d);
+  border: 2px solid var(--brass-accent);
+  color: var(--brass-bright);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+.btn.on { background: var(--amber-glow); color: var(--brass-dark); }
+#toast { background: var(--bg-translucent); border: 1px solid var(--brass-accent); }
+.hslot { background: rgba(42, 27, 18, 0.9); border: 1px solid #5a3c22; }
+.hslot.sel { border-bottom-color: var(--amber-glow); }
+
+/* ---- Ergonomie mobile ---- */
+/* Cibles tactiles : minimum 44 px */
+#hud button, #buildPanel button, #hotbar button, .btn, .vbtn {
+  min-width: 44px;
+  min-height: 44px;
+}
+/* Texte d'aide sous la rangée du haut : ne plus chevaucher la pastille du biome */
+#hint { top: calc(env(safe-area-inset-top, 0px) + 64px); }
+
+/* ---- Carte du Teknival : mise en page ---- */
+#mapFull { padding: 8px; box-sizing: border-box; width: 100%; height: 100%; background: rgba(10, 7, 4, 0.92); gap: 4px; }
+.mapHead { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.mapHead b { font: 700 14px system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass-bright); }
+#mapInfo { font: 600 11px system-ui, sans-serif; color: var(--brass-accent); }
+.mapBody { display: flex; align-items: center; justify-content: center; gap: 10px; flex: 1; min-height: 0; width: 100%; }
+.mapView { position: relative; overflow: hidden; height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
+#bigMap { height: 100%; width: auto; max-width: 100%; max-height: 100%; aspect-ratio: 550 / 630; transform-origin: 0 0; border: 2px solid var(--brass-accent); border-radius: 8px; }
+.mapLegend { background: var(--bg-translucent); border: 2px solid var(--brass-accent); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; font: 600 12px system-ui, sans-serif; color: var(--brass-bright); min-width: 150px; max-height: 100%; overflow: auto; }
+.mapLegend > b { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.mapLegend label { display: flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; }
+.mapLegend input { width: 22px; height: 22px; accent-color: var(--brass-accent); }
+.mapLegend label.off { opacity: 0.45; cursor: default; }
+.mapLegend i { font-size: 10px; opacity: 0.8; font-style: normal; }
+.mapFoot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+.mapFoot button { min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 10px; border: 2px solid var(--brass-accent); background: linear-gradient(180deg, rgba(212, 154, 67, 0.28), var(--brass-dark)); color: var(--brass-bright); font: 700 13px system-ui, sans-serif; }
+.mapFoot button:disabled { opacity: 0.4; }
+.mapFoot .zoom { display: flex; gap: 6px; }
+.mapHint { font-size: 10px; opacity: 0.75; text-align: center; }
+@media (max-height: 420px) {
+  .mapHead b { font-size: 12px; }
+  .mapLegend { min-width: 128px; padding: 6px 8px; }
+}
